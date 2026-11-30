@@ -55,6 +55,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/mytask',
     stack: 'MyTask',
   },
+  {
+    id: 'w-share',
+    name: 'W-share',
+    description: 'フォルダごとに相手を決めて共有できるファイル置き場',
+    icon: '📁',
+    url: 'https://w-share.wakalabo.net',
+    repo: 'ikumi10132/w-share',
+    stack: 'WShare',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */
