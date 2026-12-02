@@ -209,6 +209,16 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'GET /search': '検索',
     'GET /public/{token}': '共有リンクを開く (ログインなし)',
   },
+  'w-ticket': {
+    'GET /tickets': '発行済みの一覧を表示',
+    'POST /tickets': 'チケットを発行',
+    'POST /tickets/{id}/email': 'チケットをメールで送る',
+    'GET /settings': '設定を表示',
+    'PUT /settings': '設定を変更 (メール・スタッフ用 PIN)',
+    'POST /staff/session': 'スキャナーに PIN で入る',
+    'POST /staff/checkin': '着券 (スキャナー)',
+    'GET /public/tickets/{id}': 'チケットを表示 (参加者・ログインなし)',
+  },
 };
 
 export const actionLabel = (app: string, route: string) => ACTION_LABELS[app]?.[route] ?? route;

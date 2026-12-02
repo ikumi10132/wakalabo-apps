@@ -93,7 +93,7 @@ test('集計をアプリごとにまとめる', () => {
   assert.deepEqual(s.find((x) => x.app === 'kakeibo'), { app: 'kakeibo', requests: 10, serverErrors: 2, clientErrors: 3, avgMs: 120, p95Ms: 480, views: 7, screenErrors: 0 });
   assert.deepEqual(s.find((x) => x.app === 'mytask'), { app: 'mytask', requests: 0, serverErrors: 0, clientErrors: 0, views: 0, screenErrors: 1 });
   // 記録がないアプリも 0 件で並ぶ (デプロイし直していないアプリに気づけるように)
-  assert.deepEqual(s.map((x) => x.app), ['wakalabo-apps', 'smart-home', 'kakeibo', 'waripo', 'mytask', 'w-share']);
+  assert.deepEqual(s.map((x) => x.app), ['wakalabo-apps', 'smart-home', 'kakeibo', 'waripo', 'mytask', 'w-share', 'w-ticket']);
 });
 
 test('端末とアプリの見分け方', () => {

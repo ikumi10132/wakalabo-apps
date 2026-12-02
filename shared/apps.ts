@@ -64,6 +64,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/w-share',
     stack: 'WShare',
   },
+  {
+    id: 'w-ticket',
+    name: 'W-ticket',
+    description: 'QR コードの電子チケットを発行し、入場ゲートで着券する',
+    icon: '🎫',
+    url: 'https://w-ticket.wakalabo.net',
+    repo: 'ikumi10132/w-ticket',
+    stack: 'WTicket',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */
