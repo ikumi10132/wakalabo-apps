@@ -209,6 +209,19 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'GET /search': '検索',
     'GET /public/{token}': '共有リンクを開く (ログインなし)',
   },
+  'w-ticket': {
+    'GET /events': 'イベントの一覧を表示',
+    'POST /events': 'イベントを作る',
+    'PUT /events/{id}': 'イベントを変更 (名前・スタッフ用 PIN・メール・受付中/終了)',
+    'GET /events/{id}/tickets': 'イベントのチケットの一覧を表示',
+    'POST /events/{id}/tickets': 'チケットを発行',
+    'POST /tickets/{id}/email': 'チケットをメールで送る',
+    'GET /settings': '共通設定を表示',
+    'PUT /settings': '共通設定を変更 (メールの既定の送信元)',
+    'POST /staff/session': 'スキャナーに PIN で入る',
+    'POST /staff/checkin': '着券 (スキャナー)',
+    'GET /public/tickets/{id}': 'チケットを表示 (参加者・ログインなし)',
+  },
   // 作成者 (/trips) は W-SSO、それ以外は招待リンクで入ったメンバー (ログインなし)
   mappy: {
     'GET /trips': '作った旅行の一覧を表示',
