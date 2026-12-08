@@ -73,6 +73,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/w-ticket',
     stack: 'WTicket',
   },
+  {
+    id: 'mappy',
+    name: 'mappy',
+    description: '旅行の割り勘と、行った場所を地図にピンで残す',
+    icon: '🗺️',
+    url: 'https://mappy.wakalabo.net',
+    repo: 'ikumi10132/mappy',
+    stack: 'Mappy',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */

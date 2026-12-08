@@ -222,6 +222,30 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /staff/checkin': '着券 (スキャナー)',
     'GET /public/tickets/{id}': 'チケットを表示 (参加者・ログインなし)',
   },
+  // 作成者 (/trips) は W-SSO、それ以外は招待リンクで入ったメンバー (ログインなし)
+  mappy: {
+    'GET /trips': '作った旅行の一覧を表示',
+    'POST /trips': '旅行を作成',
+    'DELETE /trips/{tripId}': '旅行を削除',
+    'POST /trips/{tripId}/link': '招待リンクを作り直す',
+    'GET /trip': '旅行を開く (招待リンク)',
+    'POST /members': 'メンバーを追加',
+    'PUT /members/{id}': 'メンバーの名前を変更',
+    'DELETE /members/{id}': 'メンバーを外す',
+    'PUT /pins/{id}': 'ピンを立てる・変更',
+    'DELETE /pins/{id}': 'ピンを削除',
+    'PUT /expenses/{id}': '支出を追加・変更',
+    'DELETE /expenses/{id}': '支出を削除',
+    'POST /transfers': '精算を記録',
+    'DELETE /transfers/{id}': '精算の記録を取り消す',
+    'GET /kakeibo': '家計簿との連携を表示',
+    'PUT /kakeibo': '家計簿と連携',
+    'DELETE /kakeibo': '家計簿との連携をやめる',
+    'POST /kakeibo/sync': '負担分を家計簿に反映',
+    'GET /me/trips': '旅行費用にできる旅行の一覧 (家計簿から)',
+    'POST /me/trips/{tripId}/expenses': '家計簿の明細を旅行費用にする',
+    'POST /me/restore': '旅行費用から戻す (家計簿から)',
+  },
 };
 
 export const actionLabel = (app: string, route: string) => ACTION_LABELS[app]?.[route] ?? route;
