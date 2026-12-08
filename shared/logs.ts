@@ -225,6 +225,13 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'DELETE /expenses/{id}': '支出を削除',
     'POST /transfers': '精算を記録',
     'DELETE /transfers/{id}': '精算の記録を取り消す',
+    'GET /kakeibo': '家計簿との連携を表示',
+    'PUT /kakeibo': '家計簿と連携',
+    'DELETE /kakeibo': '家計簿との連携をやめる',
+    'POST /kakeibo/sync': '負担分を家計簿に反映',
+    'GET /me/trips': '旅行費用にできる旅行の一覧 (家計簿から)',
+    'POST /me/trips/{tripId}/expenses': '家計簿の明細を旅行費用にする',
+    'POST /me/restore': '旅行費用から戻す (家計簿から)',
   },
 };
 
