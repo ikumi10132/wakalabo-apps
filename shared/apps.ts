@@ -87,7 +87,7 @@ export const APPS: AppDef[] = [
     name: 'eventor',
     description: 'イベントのページを作る。合言葉で開く隠しページつき',
     icon: '🎉',
-    url: 'https://d2ngz3cehem1cm.cloudfront.net',
+    url: 'https://eventor.wakalabo.net',
     repo: 'ikumi10132/eventor',
     stack: 'Eventor',
   },
