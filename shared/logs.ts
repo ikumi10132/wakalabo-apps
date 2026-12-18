@@ -249,6 +249,21 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /me/trips/{tripId}/expenses': '家計簿の明細を旅行費用にする',
     'POST /me/restore': '旅行費用から戻す (家計簿から)',
   },
+  eventor: {
+    'GET /api/events': 'イベント一覧を表示',
+    'POST /api/events': 'イベントを作成',
+    'GET /api/events/{id}': 'イベントを表示',
+    'PUT /api/events/{id}': 'イベントを保存',
+    'DELETE /api/events/{id}': 'イベントを削除',
+    'POST /api/events/{id}/images': '画像をアップロード',
+    'PUT /api/events/{id}/edit-passcode': '編集パスコードを変更',
+    'POST /api/events/{id}/renew-link': 'リンクを作り直す',
+    'GET /api/p/{key}': 'イベントのページを表示',
+    'POST /api/p/{key}/unlock': '隠しページの合言葉を入力',
+    'POST /api/edit/{key}/open': '編集用リンクで開く',
+    'PUT /api/edit/{key}': '編集用リンクで保存',
+    'POST /api/edit/{key}/images': '編集用リンクで画像をアップロード',
+  },
 };
 
 export const actionLabel = (app: string, route: string) => ACTION_LABELS[app]?.[route] ?? route;

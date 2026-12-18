@@ -82,6 +82,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/mappy',
     stack: 'Mappy',
   },
+  {
+    id: 'eventor',
+    name: 'eventor',
+    description: 'イベントのページを作る。合言葉で開く隠しページつき',
+    icon: '🎉',
+    url: 'https://d2ngz3cehem1cm.cloudfront.net',
+    repo: 'ikumi10132/eventor',
+    stack: 'Eventor',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */
