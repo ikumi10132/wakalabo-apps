@@ -127,6 +127,8 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /automations/{id}/run': 'オートメーションを今すぐ実行',
   },
   kakeibo: {
+    'POST /ai/analyze': 'AI 分析を依頼',
+    'GET /ai/jobs/{id}': 'AI の答えを確認',
     'GET /categories': 'カテゴリーを読み込み',
     'POST /categories': 'カテゴリーを追加',
     'PUT /categories/{id}': 'カテゴリーを変更',
@@ -162,6 +164,8 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'DELETE /api/entries/{id}': '記録を削除',
   },
   mytask: {
+    'POST /ai/reflect': 'AI のふりかえりを依頼',
+    'GET /ai/jobs/{id}': 'AI の答えを確認',
     'GET /tasks': 'タスクを読み込み',
     'POST /tasks': 'タスクを追加',
     'PUT /tasks/{id}': 'タスクを変更',
@@ -263,6 +267,8 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /api/edit/{key}/open': '編集用リンクで開く',
     'PUT /api/edit/{key}': '編集用リンクで保存',
     'POST /api/edit/{key}/images': '編集用リンクで画像をアップロード',
+    'POST /api/ai/draft': 'AI で下書きを依頼',
+    'GET /api/ai/jobs/{id}': 'AI の答えを確認',
   },
 };
 
