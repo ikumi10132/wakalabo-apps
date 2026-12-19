@@ -270,6 +270,10 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /api/ai/draft': 'AI で下書きを依頼',
     'GET /api/ai/jobs/{id}': 'AI の答えを確認',
   },
+  launcher: {
+    'GET /api/layout': 'アイコンの一覧を表示',
+    'PUT /api/layout': 'アイコンの並べ方を保存',
+  },
 };
 
 export const actionLabel = (app: string, route: string) => ACTION_LABELS[app]?.[route] ?? route;

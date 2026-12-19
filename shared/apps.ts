@@ -94,6 +94,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/eventor',
     stack: 'Eventor',
   },
+  {
+    id: 'launcher',
+    name: 'launcher',
+    description: 'よく使うアプリとサイトを並べて、ワンタップで開く',
+    icon: '🚀',
+    url: 'https://launcher.wakalabo.net',
+    repo: 'ikumi10132/launcher',
+    stack: 'Launcher',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */
