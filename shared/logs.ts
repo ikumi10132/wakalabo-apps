@@ -220,6 +220,7 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'GET /events/{id}/tickets': 'イベントのチケットの一覧を表示',
     'POST /events/{id}/tickets': 'チケットを発行',
     'POST /tickets/{id}/email': 'チケットをメールで送る',
+    'POST /tickets/{id}/status': '入場の状態を直す (管理画面)',
     'GET /settings': '共通設定を表示',
     'PUT /settings': '共通設定を変更 (メールの既定の送信元)',
     'POST /staff/session': 'スキャナーに PIN で入る',
