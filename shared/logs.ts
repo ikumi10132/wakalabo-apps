@@ -227,8 +227,9 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'POST /staff/tickets': '入場の状況を表示 (スキャナーの裏メニュー)',
     'POST /staff/undo': '着券を取り消す (スキャナーの裏メニュー)',
     'GET /public/tickets/{id}': 'チケットを表示 (参加者・ログインなし)',
-    'GET /public/apply/{id}': '申し込みページを表示 (ログインなし)',
-    'POST /public/apply/{id}': '申し込んでチケットを受け取る (ログインなし)',
+    'GET /public/booking/{id}': '予約ページを表示 (ログインなし)',
+    'POST /public/booking/{id}': '予約してチケットを受け取る (ログインなし)',
+    'GET /public/orders/{id}': '予約の内容を表示 (ログインなし)',
   },
   // 作成者 (/trips) は W-SSO、それ以外は招待リンクで入ったメンバー (ログインなし)
   mappy: {
