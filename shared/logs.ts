@@ -231,6 +231,10 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'GET /public/booking/{id}': '予約ページを表示 (ログインなし)',
     'POST /public/booking/{id}': '予約してチケットを受け取る (ログインなし)',
     'GET /public/orders/{id}': '予約の内容を表示 (ログインなし)',
+    'POST /public/orders/{id}/cancel': '予約をキャンセル (ログインなし)',
+    'POST /public/booking/{id}/wait': 'キャンセル待ちに並ぶ (ログインなし)',
+    'GET /public/waits/{id}': 'キャンセル待ちの状況を表示 (ログインなし)',
+    'POST /public/waits/{id}/cancel': 'キャンセル待ちをやめる (ログインなし)',
   },
   // 作成者 (/trips) は W-SSO、それ以外は招待リンクで入ったメンバー (ログインなし)
   mappy: {
