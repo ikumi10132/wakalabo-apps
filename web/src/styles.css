@@ -433,7 +433,7 @@ textarea.input { line-height: 1.6; resize: vertical; }
 .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .app-card { gap: 14px; }
 .app-head { display: flex; align-items: center; gap: 14px; }
-.app-icon { flex: none; width: 52px; height: 52px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 28px; }
+.app-icon { flex: none; width: 52px; height: 52px; display: block; }
 .app-name { font-size: 18px; font-weight: 700; line-height: 1.4; }
 .app-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
 .app-links { display: flex; flex-wrap: wrap; gap: 6px; }
