@@ -224,7 +224,11 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
     'PUT /settings': '共通設定を変更 (メールの既定の送信元)',
     'POST /staff/session': 'スキャナーに PIN で入る',
     'POST /staff/checkin': '着券 (スキャナー)',
+    'POST /staff/tickets': '入場の状況を表示 (スキャナーの裏メニュー)',
+    'POST /staff/undo': '着券を取り消す (スキャナーの裏メニュー)',
     'GET /public/tickets/{id}': 'チケットを表示 (参加者・ログインなし)',
+    'GET /public/apply/{id}': '申し込みページを表示 (ログインなし)',
+    'POST /public/apply/{id}': '申し込んでチケットを受け取る (ログインなし)',
   },
   // 作成者 (/trips) は W-SSO、それ以外は招待リンクで入ったメンバー (ログインなし)
   mappy: {
