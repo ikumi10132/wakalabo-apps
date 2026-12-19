@@ -151,7 +151,7 @@ export class AppsStack extends cdk.Stack {
       description: 'W-SSO のログイン画面がある URL',
     });
     // W-SSO がログイン後に戻ってよいアプリ (これ以外には戻さない)
-    const allowedOrigins = [...new Set([...siteUrls, ...APPS.map((a) => new URL(a.url).origin), ...devOrigins(this)])];
+    const allowedOrigins = [...new Set([...siteUrls, ...APPS.flatMap((a) => [a.url, ...(a.oldUrls ?? [])].map((u) => new URL(u).origin)), ...devOrigins(this)])];
 
     // 各アプリ用のグループ (app-<id>)。
     // 同じユーザープールなので、どれか 1 つでログインすれば、他のアプリもログイン画面を通るだけで入れる

@@ -10,6 +10,8 @@ export interface AppDef {
   /** 絵文字 1 文字 */
   icon: string;
   url: string;
+  /** 前に使っていたアドレス (古い端末のブックマーク用)。W-SSO のログイン後に戻ってよい先に入れる */
+  oldUrls?: string[];
   /** GitHub の owner/repo */
   repo?: string;
   /** CloudFormation のスタック名 */
@@ -24,7 +26,8 @@ export const APPS: AppDef[] = [
     name: 'おうちダッシュボード',
     description: 'SwitchBot と Nature Remo の家電を操作',
     icon: '🏠',
-    url: 'https://d16ascn5rqjdeo.cloudfront.net',
+    url: 'https://ouchi.wakalabo.net',
+    oldUrls: ['https://d16ascn5rqjdeo.cloudfront.net'],
     repo: 'ikumi10132/smart-home-dashboard',
     stack: 'SmartHomeDashboard',
   },
