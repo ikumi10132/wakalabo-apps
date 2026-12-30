@@ -103,6 +103,15 @@ export const APPS: AppDef[] = [
     repo: 'ikumi10132/launcher',
     stack: 'Launcher',
   },
+  {
+    id: 'games',
+    name: 'games',
+    description: 'ブラウザで遊べるゲーム置き場。ログインなしで遊べる',
+    icon: '🎮',
+    url: 'https://games.wakalabo.net',
+    repo: 'ikumi10132/games',
+    stack: 'Games',
+  },
 ];
 
 /** このダッシュボード自身 (利用料の集計にだけ使う) */
