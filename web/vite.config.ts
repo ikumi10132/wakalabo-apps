@@ -14,6 +14,8 @@ export default defineConfig({
     }),
   ],
   css: { postcss: { plugins: [legacyCss()] } },
+  // アプリのアイコンの URL に付ける版 (デプロイのたびに変わる)。ブラウザが古いアイコンを覚えたままにならないように
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
   build: {
     cssTarget: ['safari12', 'ios12'],
     rollupOptions: {

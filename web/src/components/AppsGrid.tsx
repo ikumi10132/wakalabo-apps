@@ -18,7 +18,7 @@ export function AppsGrid({ apps, isAdmin }: { apps: AppDef[]; isAdmin: boolean }
       {apps.map((a) => (
         <section key={a.id} className="card app-card">
           <div className="app-head">
-            <img className="app-icon" src={`/apps/${a.id}.svg`} alt="" width={52} height={52} />
+            <img className="app-icon" src={`/apps/${a.id}.svg?v=${__BUILD_ID__}`} alt="" width={52} height={52} />
             <div>
               <h3 className="app-name">{a.name}</h3>
               <p className="app-desc">{a.description}</p>
