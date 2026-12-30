@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { NAME_MAX } from '../../shared/name';
 import type { AppsResponse } from '../../shared/types';
 import { api, AuthError } from './api';
 import { handleRedirect, isLoggedIn, login, logout } from './auth';
@@ -101,6 +102,17 @@ function Main({ onAuthError }: { onAuthError: () => void }) {
   useEffect(() => logView(NAV.find((n) => n.id === tab)?.label ?? tab), [tab]);
 
   const shared: Shared = { toast, handleError };
+  const rename = async () => {
+    const next = prompt(`表示名 (${NAME_MAX} 文字まで。空にすると未設定)`, data?.me.name ?? '');
+    if (next === null) return;
+    try {
+      const { name } = await api.setMyName(next);
+      setData((d) => (d ? { ...d, me: { ...d.me, name } } : d));
+      toast('表示名を変更しました');
+    } catch (e) {
+      handleError(e);
+    }
+  };
   const isAdmin = data?.me.isAdmin ?? false;
   const nav = NAV.filter((n) => !n.adminOnly || isAdmin);
   const go = (t: Tab) => {
@@ -133,11 +145,19 @@ function Main({ onAuthError }: { onAuthError: () => void }) {
         <div className="side-foot">
           {data && (
             <p className="who">
-              {data.me.email}
+              {data.me.name || data.me.email}
               {isAdmin && <span className="chip">管理者</span>}
             </p>
           )}
           <ul className="side-nav">
+            {data && (
+              <li>
+                <button onClick={rename}>
+                  <IconUsers />
+                  <span className="grow">表示名を変える</span>
+                </button>
+              </li>
+            )}
             <li>
               <a className="side-link" href={PASSKEY_URL()}>
                 <IconKey />
@@ -162,6 +182,7 @@ function Main({ onAuthError }: { onAuthError: () => void }) {
             <strong>wakalabo apps</strong>
           </span>
           <span className="head-actions">
+            {data && <button className="btn btn-small btn-ghost" onClick={rename}>表示名</button>}
             <a className="btn btn-small btn-ghost" href={PASSKEY_URL()}>パスキー</a>
             <button className="btn btn-small btn-ghost" onClick={logout}>ログアウト</button>
           </span>

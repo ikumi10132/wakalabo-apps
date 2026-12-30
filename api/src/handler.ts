@@ -1,5 +1,6 @@
 import type { APIGatewayProxyEventV2WithJWTAuthorizer, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
 import { APPS } from '../../shared/apps.js';
+import { NAME_MAX, cleanDisplayName } from '../../shared/name.js';
 import type { AppsResponse } from '../../shared/types.js';
 import { getCosts } from './costs.js';
 import { parseLogQuery, searchLogs } from './logs.js';
@@ -38,6 +39,12 @@ function parseBody(event: APIGatewayProxyEventV2WithJWTAuthorizer): Record<strin
 /** 指定されたアプリ id のうち、登録済みのものだけを残す */
 const validApps = (v: unknown): string[] | undefined =>
   Array.isArray(v) ? APPS.map((a) => a.id).filter((id) => v.includes(id)) : undefined;
+
+const validName = (v: unknown): string => {
+  const name = cleanDisplayName(v);
+  if (name === undefined) throw new HttpError(400, `表示名は ${NAME_MAX} 文字までで入力してください`);
+  return name;
+};
 
 interface Caller {
   username: string;
@@ -79,7 +86,7 @@ async function adminRoute(event: APIGatewayProxyEventV2WithJWTAuthorizer, c: Cal
         const email = typeof b.email === 'string' ? b.email.trim().toLowerCase() : '';
         if (!EMAIL_RE.test(email)) throw new HttpError(400, 'メールアドレスを正しく入力してください');
         const password = typeof b.password === 'string' && b.password ? b.password : undefined;
-        await users.createUser(email, password, validApps(b.apps) ?? [], b.isAdmin === true);
+        await users.createUser(email, password, validApps(b.apps) ?? [], b.isAdmin === true, b.name === undefined ? '' : validName(b.name));
         return json(201, { ok: true });
       }
 
@@ -89,6 +96,7 @@ async function adminRoute(event: APIGatewayProxyEventV2WithJWTAuthorizer, c: Cal
         if (self && (b.enabled === false || b.isAdmin === false)) {
           throw new HttpError(400, '自分自身の管理者権限を外したり、停止したりはできません');
         }
+        if (b.name !== undefined) await users.setName(target, validName(b.name));
         if (typeof b.enabled === 'boolean') await users.setEnabled(target, b.enabled);
         if (typeof b.password === 'string' && b.password) await users.resetPassword(target, b.password);
         const apps = validApps(b.apps);
@@ -135,10 +143,22 @@ export async function handler(event: APIGatewayProxyEventV2WithJWTAuthorizer): P
     }
     if (event.routeKey === 'GET /apps') {
       const res: AppsResponse = {
-        me: { username: c.username, email: await users.getEmail(c.username), isAdmin: c.isAdmin },
+        me: { username: c.username, ...(await users.getProfile(c.username)), isAdmin: c.isAdmin },
         apps: visibleApps(c),
       };
       return json(200, res);
+    }
+    // 表示名は本人が変えられる (変えられるのは自分の分だけ)
+    if (event.routeKey === 'PUT /me/name') {
+      const name = validName(parseBody(event).name);
+      try {
+        await users.setName(c.username, name);
+      } catch (e) {
+        const message = users.cognitoMessage(e);
+        if (message) throw new HttpError(400, message);
+        throw e;
+      }
+      return json(200, { name });
     }
     return await adminRoute(event, c);
   } catch (e) {

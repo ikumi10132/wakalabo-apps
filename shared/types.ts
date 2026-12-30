@@ -4,6 +4,8 @@ import type { AppDef } from './apps';
 export interface Me {
   username: string;
   email: string;
+  /** 表示名 (Cognito の name 属性)。未設定なら空 */
+  name: string;
   isAdmin: boolean;
 }
 
@@ -44,6 +46,7 @@ export interface CostsResponse {
 export interface AdminUser {
   username: string;
   email: string;
+  name: string;
   status: string;
   enabled: boolean;
   isAdmin: boolean;

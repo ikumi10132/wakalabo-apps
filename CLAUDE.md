@@ -87,6 +87,7 @@ Constraints for each level:
 - W-SSO はパスキーにも対応 (web/src/sso/passkey.ts、USER_AUTH + WEB_AUTHN、relying party は wakalabo.net)。ユーザープールの設定を変えるときは、デプロイ前に `cdk diff` で UserPool が作り直し (replace) にならないことを確かめる
 - 各アプリの AWS リソースには `app=<id>` のタグを付ける (Cost Explorer でアプリ別の利用料を出すため)
 - 管理者 = Cognito の admin グループ。API 側でトークンの cognito:groups を確認する
+- 表示名は Cognito の `name` 属性 (30 文字まで、shared/name.ts)。本人はダッシュボードで、管理者はユーザー管理で変える。waripo と W-share は読むだけで、未設定ならメールアドレスを使う
 - デプロイはユーザーが AWS CloudShell で README のコマンドを貼り付けて行う。このアカウントは SCP で GitHub の OIDC 連携が禁止されており、GitHub Actions からはデプロイできない
 - リポジトリは公開 (CloudShell から認証なしで clone するため)。メールアドレスなどの個人情報や秘密情報は置かない
 - 費用はできるだけ 0 円に近づける。Cost Explorer API は 1 回 0.01 USD なので、結果を SSM に 12 時間保存している

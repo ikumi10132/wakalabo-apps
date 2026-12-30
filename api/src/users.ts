@@ -9,6 +9,7 @@ import {
   AdminListGroupsForUserCommand,
   AdminRemoveUserFromGroupCommand,
   AdminSetUserPasswordCommand,
+  AdminUpdateUserAttributesCommand,
   AdminUserGlobalSignOutCommand,
   CognitoIdentityProviderClient,
   ListUsersCommand,
@@ -44,9 +45,14 @@ export async function groupsOf(username: string): Promise<string[]> {
   return (res.Groups ?? []).map((g) => g.GroupName!).filter(Boolean);
 }
 
-export async function getEmail(username: string): Promise<string> {
+export async function getProfile(username: string): Promise<{ email: string; name: string }> {
   const res = await cognito.send(new AdminGetUserCommand({ UserPoolId: POOL, Username: username }));
-  return attr(res.UserAttributes, 'email') ?? '';
+  return { email: attr(res.UserAttributes, 'email') ?? '', name: attr(res.UserAttributes, 'name') ?? '' };
+}
+
+/** 表示名を変える。空にすると未設定に戻る */
+export async function setName(username: string, name: string): Promise<void> {
+  await cognito.send(new AdminUpdateUserAttributesCommand({ UserPoolId: POOL, Username: username, UserAttributes: [{ Name: 'name', Value: name }] }));
 }
 
 async function members(group: string): Promise<Set<string>> {
@@ -76,6 +82,7 @@ export async function listUsers(): Promise<AdminUser[]> {
       return {
         username,
         email: attr(u.Attributes, 'email') ?? '',
+        name: attr(u.Attributes, 'name') ?? '',
         status: u.UserStatus ?? 'UNKNOWN',
         enabled: u.Enabled ?? false,
         isAdmin: admins!.has(username),
@@ -108,7 +115,7 @@ export async function setAccess(username: string, current: { apps: string[]; isA
  * ユーザーを追加する。password を指定したときは初回ログイン用の仮パスワードにする (メールは送らない)。
  * 省略したときは Cognito が仮パスワードをメールで送る。どちらも初回ログイン時に本人が新しいパスワードを設定する
  */
-export async function createUser(email: string, password: string | undefined, apps: string[], isAdmin: boolean): Promise<void> {
+export async function createUser(email: string, password: string | undefined, apps: string[], isAdmin: boolean, name = ''): Promise<void> {
   const res = await cognito.send(
     new AdminCreateUserCommand({
       UserPoolId: POOL,
@@ -116,6 +123,7 @@ export async function createUser(email: string, password: string | undefined, ap
       UserAttributes: [
         { Name: 'email', Value: email },
         { Name: 'email_verified', Value: 'true' },
+        ...(name ? [{ Name: 'name', Value: name }] : []),
       ],
       DesiredDeliveryMediums: ['EMAIL'],
       ...(password ? { TemporaryPassword: password, MessageAction: 'SUPPRESS' as const } : {}),
@@ -166,15 +174,15 @@ export function cognitoMessage(e: unknown): string | undefined {
 }
 export const ADMIN_GROUP_NAME = ADMIN_GROUP;
 
-/** ログの表示用: Cognito の sub (トークンに入っている利用者の ID) とメールアドレスの対応 */
+/** ログの表示用: Cognito の sub (トークンに入っている利用者の ID) と、表示名 (なければメールアドレス) の対応。email に入れて返す */
 export async function subEmails(): Promise<{ sub: string; email: string }[]> {
   const out: { sub: string; email: string }[] = [];
   let token: string | undefined;
   do {
-    const res = await cognito.send(new ListUsersCommand({ UserPoolId: POOL, PaginationToken: token, AttributesToGet: ['sub', 'email'] }));
+    const res = await cognito.send(new ListUsersCommand({ UserPoolId: POOL, PaginationToken: token, AttributesToGet: ['sub', 'email', 'name'] }));
     for (const u of res.Users ?? []) {
       const sub = attr(u.Attributes, 'sub');
-      if (sub) out.push({ sub, email: attr(u.Attributes, 'email') ?? sub });
+      if (sub) out.push({ sub, email: attr(u.Attributes, 'name') || attr(u.Attributes, 'email') || sub });
     }
     token = res.PaginationToken;
   } while (token);

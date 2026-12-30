@@ -27,6 +27,7 @@ export interface UserChange {
   password?: string;
   apps?: string[];
   isAdmin?: boolean;
+  name?: string;
 }
 
 export const api = {
@@ -34,7 +35,8 @@ export const api = {
   // サーバー側で 12 時間保存している (Cost Explorer は 1 回 0.01 USD のため)。refresh は取り直し
   costs: (refresh = false) => call<CostsResponse>(`/costs${refresh ? '?refresh=1' : ''}`),
   users: () => call<AdminUser[]>('/admin/users'),
-  createUser: (body: { email: string; password?: string; apps: string[]; isAdmin: boolean }) =>
+  setMyName: (name: string) => send<{ name: string }>('PUT', '/me/name', { name }),
+  createUser: (body: { email: string; name?: string; password?: string; apps: string[]; isAdmin: boolean }) =>
     send<{ ok: true }>('POST', '/admin/users', body),
   updateUser: (username: string, body: UserChange) => send<{ ok: true }>('PUT', `/admin/users/${enc(username)}`, body),
   deleteUser: (username: string) => send<{ ok: true }>('DELETE', `/admin/users/${enc(username)}`),

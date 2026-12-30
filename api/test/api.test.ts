@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { costPeriod, fetchCosts, isFresh, summarize, UNTAGGED } from '../src/costs.js';
 import { visibleApps } from '../src/handler.js';
 import { appsFromGroups, groupsFromClaim } from '../src/users.js';
+import { cleanDisplayName } from '../../shared/name.js';
 
 const group = (service: string, tag: string, amount: string) => ({
   Keys: [service, `app$${tag}`],
@@ -71,4 +72,12 @@ test('グループから見られるアプリを決める', () => {
   assert.deepEqual(visibleApps({ groups: ['app-kakeibo'], isAdmin: false }).map((a) => a.id), ['kakeibo']);
   assert.equal(visibleApps({ groups: [], isAdmin: true }).length >= 2, true);
   assert.deepEqual(visibleApps({ groups: [], isAdmin: false }), []);
+});
+
+test('表示名は前後の空白と制御文字を除き、30 文字まで', () => {
+  assert.equal(cleanDisplayName('  しゅん\u202e '), 'しゅん');
+  assert.equal(cleanDisplayName(''), '');
+  assert.equal(cleanDisplayName('あ'.repeat(30)), 'あ'.repeat(30));
+  assert.equal(cleanDisplayName('あ'.repeat(31)), undefined);
+  assert.equal(cleanDisplayName(1), undefined);
 });

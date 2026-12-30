@@ -210,6 +210,8 @@ export class AppsStack extends cdk.Stack {
           'cognito-idp:ListUsersInGroup',
           'cognito-idp:AdminCreateUser',
           'cognito-idp:AdminSetUserPassword',
+          // 表示名の変更
+          'cognito-idp:AdminUpdateUserAttributes',
           'cognito-idp:AdminEnableUser',
           'cognito-idp:AdminDisableUser',
           'cognito-idp:AdminDeleteUser',
@@ -245,6 +247,7 @@ export class AppsStack extends cdk.Stack {
     const { GET, POST, PUT, DELETE } = apigw.HttpMethod;
     api.addRoutes({ path: '/apps', methods: [GET], integration });
     api.addRoutes({ path: '/costs', methods: [GET], integration });
+    api.addRoutes({ path: '/me/name', methods: [PUT], integration });
     api.addRoutes({ path: '/admin/users', methods: [GET, POST], integration });
     api.addRoutes({ path: '/admin/users/{username}', methods: [PUT, DELETE], integration });
     api.addRoutes({ path: '/admin/logs', methods: [GET], integration });

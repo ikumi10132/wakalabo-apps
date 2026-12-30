@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { APPS } from '../../../shared/apps';
+import { NAME_MAX } from '../../../shared/name';
 import type { AdminUser } from '../../../shared/types';
 import { api, type UserChange } from '../api';
 import type { Shared } from '../App';
@@ -33,6 +34,7 @@ function AppChecks({ value, onChange, disabled }: { value: string[]; onChange: (
 export function Users({ toast, handleError, me }: Shared & { me: string }) {
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
   const [mode, setMode] = useState<'password' | 'email'>('password');
   const [password, setPassword] = useState('');
   const [apps, setApps] = useState<string[]>([]);
@@ -48,9 +50,10 @@ export function Users({ toast, handleError, me }: Shared & { me: string }) {
     e.preventDefault();
     setBusy(true);
     try {
-      await api.createUser({ email: email.trim(), password: mode === 'password' ? password : undefined, apps, isAdmin: admin });
+      await api.createUser({ email: email.trim(), name: name.trim(), password: mode === 'password' ? password : undefined, apps, isAdmin: admin });
       toast(mode === 'password' ? `${email} を追加しました。メールアドレスと仮パスワードを本人に伝えてください` : `${email} を追加し、仮パスワードをメールで送りました`);
       setEmail('');
+      setName('');
       setPassword('');
       setApps([]);
       setAdmin(false);
@@ -77,6 +80,11 @@ export function Users({ toast, handleError, me }: Shared & { me: string }) {
     if (pw) void update(u, { password: pw }, '仮パスワードを設定しました。本人に伝えてください');
   };
 
+  const rename = (u: AdminUser) => {
+    const next = prompt(`${u.email} の表示名 (${NAME_MAX} 文字まで。空にすると未設定)`, u.name);
+    if (next !== null) void update(u, { name: next }, '表示名を変更しました');
+  };
+
   const remove = async (u: AdminUser) => {
     if (!confirm(`${u.email} を削除しますか？ すべてのアプリにログインできなくなります。`)) return;
     try {
@@ -100,6 +108,10 @@ export function Users({ toast, handleError, me }: Shared & { me: string }) {
           <label className="field">
             <span>メールアドレス</span>
             <input className="input" type="email" required autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label className="field">
+            <span>表示名 (省略できます)</span>
+            <input className="input" type="text" maxLength={NAME_MAX} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <div className="field">
             <span>使えるアプリ</span>
@@ -137,7 +149,8 @@ export function Users({ toast, handleError, me }: Shared & { me: string }) {
             return (
               <li key={u.username} className="user-row">
                 <div className="grow">
-                  <strong className="user-email">{u.email || u.username}</strong>
+                  <strong className="user-email">{u.name || u.email || u.username}</strong>
+                  {u.name && <span className="muted small user-email">{u.email}</span>}
                   <span className="muted small">
                     {u.isAdmin && <span className="chip">管理者</span>}
                     {!u.enabled && <span className="chip chip-danger">停止中</span>}
@@ -150,6 +163,9 @@ export function Users({ toast, handleError, me }: Shared & { me: string }) {
                   ) : (
                     <AppChecks value={u.apps} onChange={(next) => void update(u, { apps: next }, '使えるアプリを変更しました')} />
                   )}
+                </div>
+                <div className="user-actions">
+                  <button className="btn btn-small" onClick={() => rename(u)}>表示名</button>
                 </div>
                 {!self && (
                   <div className="user-actions">

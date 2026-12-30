@@ -111,6 +111,7 @@ export const ACTION_LABELS: Record<string, Record<string, string>> = {
   [SELF_APP_ID]: {
     'GET /apps': 'アプリ一覧を表示',
     'GET /costs': 'AWS の利用料を表示',
+    'PUT /me/name': '表示名を変更',
     'GET /admin/users': 'ユーザー一覧を表示',
     'POST /admin/users': 'ユーザーを追加',
     'PUT /admin/users/{username}': 'ユーザーを変更',
